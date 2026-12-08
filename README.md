@@ -189,3 +189,22 @@ Vellore Institute of Technology (VIT)
 ---
 
 *Academic project focused on Retrieval-Augmented Generation, hallucination detection, deep learning, and Explainable AI.*
+
+---
+
+## 📸 Application Screenshots
+
+### 1. Main Dashboard
+![Main Dashboard](results/screenshots/01_main_dashboard.png)
+
+### 2. RAG Pipeline
+![RAG Pipeline](results/screenshots/02_rag_pipeline.png)
+
+### 3. Hallucination Detection
+![Hallucination Detection](results/screenshots/03_hallucination_detection.png)
+
+### 4. SHAP Analysis
+![SHAP Analysis](results/screenshots/04_shap_analysis.png)
+
+### 5. Interpretation
+![Interpretation](results/screenshots/05_interpretation.png)
