@@ -1,0 +1,416 @@
+
+CHAPTER 2
+LITERATURE REVIEW
+
+2.1 INTRODUCTION
+
+Hallucination in Large Language Models (LLMs) is a significant
+challenge in Natural Language Processing. It occurs when a
+language model generates information that is unsupported,
+incorrect, or inconsistent with available evidence.
+
+Retrieval-Augmented Generation (RAG) is an approach that
+combines information retrieval with language generation.
+It provides external knowledge to language models to improve
+the relevance and grounding of generated responses. However,
+RAG systems may still produce unsupported or contradictory
+information even when relevant documents are retrieved.
+
+Several research studies have proposed benchmark datasets,
+factuality evaluation methods, retrieval-based verification
+approaches, and deep learning techniques for hallucination
+detection.
+
+This chapter reviews important research related to LLM
+hallucination detection, RAG evaluation, and factuality
+assessment. It also identifies the research direction adopted
+in the proposed project.
+
+2.2 REVIEW OF EXISTING RESEARCH
+
+PAPER 1: HALUEVAL (2023)
+
+Authors: Junyi Li, Xiaoxue Cheng, Wayne Xin Zhao,
+Jian-Yun Nie, and Ji-Rong Wen.
+
+Title: HaluEval: A Large-Scale Hallucination Evaluation
+Benchmark for Large Language Models.
+
+Year: 2023
+Publication: EMNLP 2023.
+
+Methodology:
+The authors introduced HaluEval, a benchmark containing
+generated and human-annotated hallucinated samples.
+The benchmark uses a sampling-and-filtering process to
+construct hallucination examples across different tasks.
+
+Contribution:
+It provides a benchmark for evaluating the ability of
+language models to recognize hallucinated information.
+
+Relevance to Proposed Work:
+HaluEval is used as the primary training dataset in our
+project for developing and comparing hallucination
+classification models.
+
+
+PAPER 2: SELFCHECKGPT (2023)
+
+Authors: Potsawee Manakul, Adian Liusie, and Mark Gales.
+
+Title: SelfCheckGPT: Zero-Resource Black-Box Hallucination
+Detection for Generative Large Language Models.
+
+Year: 2023
+Publication: EMNLP 2023.
+
+Methodology:
+SelfCheckGPT uses multiple sampled responses from a language
+model and compares their consistency. Differences and
+contradictions between generated responses are used as
+indicators of potential hallucinations.
+
+Contribution:
+It provides a black-box hallucination detection approach
+without requiring an external knowledge database.
+
+Difference from Proposed Work:
+Our implementation uses retrieved document context and
+a separately trained DistilBERT-based 1D-CNN classifier,
+rather than relying primarily on consistency among
+multiple sampled responses.
+
+
+PAPER 3: FACTSCORE (2023)
+
+Authors: Sewon Min and collaborators.
+
+Title: FActScore: Fine-Grained Atomic Evaluation of Factual
+Precision in Long Form Text Generation.
+
+Year: 2023
+Publication: EMNLP 2023.
+
+Methodology:
+FActScore divides generated text into individual atomic
+facts and measures the proportion supported by reliable
+knowledge sources.
+
+Contribution:
+It provides fine-grained factuality evaluation instead
+of relying only on an overall binary judgment.
+
+Difference from Proposed Work:
+Our current system estimates hallucination risk through
+a binary classification model. It does not implement
+atomic fact extraction or individual fact verification.
+
+
+PAPER 4: RAGAS (2024)
+
+Authors: Shahul Es, Jithin James, Luis Espinosa-Anke,
+and Steven Schockaert.
+
+Title: RAGAs: Automated Evaluation of Retrieval Augmented
+Generation.
+
+Year: 2024
+Publication: EACL 2024.
+
+Methodology:
+RAGAs introduces reference-free metrics for evaluating
+RAG pipelines, including retrieval quality, context
+utilization, and generated answer quality.
+
+Contribution:
+It provides a framework for systematic evaluation of
+retrieval and generation components.
+
+Difference from Proposed Work:
+Our project focuses on integrating a trained
+hallucination-risk classifier into a lightweight
+retrieval and generation pipeline.
+
+
+PAPER 5: ARES (2024)
+
+Authors: Jon Saad-Falcon, Omar Khattab,
+Christopher Potts, and Matei Zaharia.
+
+Title: ARES: An Automated Evaluation Framework for
+Retrieval-Augmented Generation Systems.
+
+Year: 2024
+Publication: NAACL 2024.
+
+Methodology:
+ARES uses lightweight language-model judges to assess
+context relevance, answer faithfulness, and answer
+relevance. It also employs prediction-powered inference
+using human-annotated examples.
+
+Contribution:
+It offers an automated framework for evaluating
+different components of RAG systems.
+
+Difference from Proposed Work:
+Our implementation uses a DistilBERT contextual
+representation followed by a trained 1D-CNN classifier
+for hallucination-risk prediction.
+
+
+PAPER 6: RAGTRUTH (2024)
+
+Authors: Cheng Niu and collaborators.
+
+Title: RAGTruth: A Hallucination Corpus for Developing
+Trustworthy Retrieval-Augmented Language Models.
+
+Year: 2024
+Publication: ACL 2024.
+
+Methodology:
+RAGTruth introduces a corpus containing nearly 18,000
+RAG-generated responses with manually annotated
+hallucination information at both case and word levels.
+
+Contribution:
+It provides RAG-specific training and evaluation
+resources for studying hallucinations in generated
+responses.
+
+Difference from Proposed Work:
+Our current classifier is trained using HaluEval.
+We integrate that independently trained classifier
+with our own document retrieval and generation pipeline.
+
+
+PAPER 7: ReDeEP (2025)
+
+Authors: Zhongxiang Sun and collaborators.
+
+Title: ReDeEP: Detecting Hallucination in Retrieval-Augmented
+Generation via Mechanistic Interpretability.
+
+Year: 2025
+Publication: ICLR 2025.
+
+Methodology:
+ReDeEP investigates how language models use retrieved
+external context and their internal parametric knowledge.
+It studies internal model mechanisms associated with
+hallucination generation.
+
+Contribution:
+It introduces a mechanism-based approach for detecting
+hallucinations in RAG systems.
+
+Difference from Proposed Work:
+Our implementation uses conventional contextual embeddings
+from DistilBERT and a 1D-CNN classifier rather than
+analysing internal LLM components.
+
+
+PAPER 8: HALLURAG-RUG (2025)
+
+Authors: Silvana Abdi, Mahrokh Hassani, Rosalien Kinds,
+Timo Strijbis, and Roman Terpstra.
+
+Title: HalluRAG-RUG at SemEval-2025 Task 3:
+Using Retrieval-Augmented Generation for Hallucination
+Detection in Model Outputs.
+
+Year: 2025
+Publication: SemEval 2025.
+
+Methodology:
+The approach combines retrieval-based factual information
+with token probabilities and semantic similarity signals
+to identify potentially hallucinated spans in generated
+outputs.
+
+Contribution:
+It demonstrates an approach that combines external
+knowledge retrieval with multiple prediction signals.
+
+Difference from Proposed Work:
+Our system uses MiniLM and FAISS for document retrieval
+and a separately trained DistilBERT + 1D-CNN classifier
+for answer-level risk prediction.
+
+
+PAPER 9: LUMINA (2025)
+
+Authors: Min-Hsuan Yeh, Yixuan Li, and Tanwi Mallick.
+
+Title: LUMINA: Detecting Hallucinations in RAG Systems
+with Context-Knowledge Signals.
+
+Year: 2025
+Publication: arXiv preprint.
+
+Methodology:
+LUMINA measures the utilization of external context and
+internal model knowledge through distributional and
+layer-wise signals.
+
+Contribution:
+It investigates the relationship between external
+retrieved information and the language model's
+internal knowledge during generation.
+
+Difference from Proposed Work:
+Our implementation uses frozen DistilBERT embeddings
+and a separately trained convolutional classifier
+rather than internal layer-wise knowledge-utilization
+measurements.
+
+
+PAPER 10: SEMANTIC-LEVEL INTERNAL REASONING GRAPH (2026)
+
+Authors: Jianpeng Hu and collaborators.
+
+Title: Detecting Hallucinations in Retrieval-Augmented
+Generation via Semantic-level Internal Reasoning Graph.
+
+Year: 2026
+Publication: arXiv preprint.
+
+Methodology:
+The research proposes a semantic-level reasoning graph
+based on attribution information to represent dependencies
+in the model's internal reasoning process.
+
+Contribution:
+It explores structured semantic representations for
+detecting faithfulness hallucinations in RAG systems.
+
+Difference from Proposed Work:
+Our implementation uses a comparatively lightweight
+DistilBERT and 1D-CNN architecture and focuses on
+experimental classifier comparison and dataset-bias
+analysis.
+
+
+2.3 SUMMARY OF LITERATURE REVIEW
+
+The reviewed studies demonstrate that hallucination
+detection has been approached through several directions,
+including benchmark construction, response consistency,
+atomic fact verification, RAG evaluation, annotated
+hallucination corpora, and internal model analysis.
+
+HaluEval provides a benchmark for hallucination
+classification, while SelfCheckGPT investigates consistency
+among generated responses. FActScore evaluates factual
+support at the atomic-fact level. RAGAs and ARES provide
+frameworks for evaluating retrieval and generation quality.
+RAGTruth specifically addresses hallucinations in
+retrieval-augmented language models.
+
+More recent studies explore model-internal knowledge
+utilization, retrieval-based detection, and semantic
+reasoning representations.
+
+Based on these research directions, the proposed project
+investigates a lightweight integration of document
+retrieval, answer generation, and a separately trained
+contextual hallucination-risk classifier.
+
+The project additionally studies the influence of
+answer-length bias on classification performance and
+compares multiple machine-learning and deep-learning
+models.
+
+
+2.4 RESEARCH GAP AND MOTIVATION
+
+Existing research has established several approaches
+for hallucination detection and RAG evaluation.
+However, the practical integration of these components
+also requires attention to computational constraints,
+classifier reliability, and dataset characteristics.
+
+The present project investigates the following
+research directions:
+
+1. Integration of a lightweight RAG pipeline with a
+   separately trained contextual hallucination classifier.
+
+2. Comparative evaluation of Logistic Regression,
+   Random Forest, numerical 1D-CNN, and DistilBERT-based
+   1D-CNN models.
+
+3. Investigation of answer-length bias using feature
+   ablation and exact answer-length matched evaluation.
+
+4. Experimental comparison of document chunking
+   strategies for semantic retrieval.
+
+5. Implementation of a low-retrieval-relevance fallback
+   to avoid generating answers when relevant information
+   is not found in the knowledge base.
+
+These directions form the experimental motivation
+for the proposed research framework.
+
+2.5 CHAPTER CONCLUSION
+
+This chapter reviewed existing approaches to hallucination
+detection and retrieval-augmented generation evaluation.
+The identified research directions motivate the development
+of a lightweight experimental framework combining
+document retrieval, answer generation, and
+machine-learning-based hallucination-risk classification.
+
+The next chapter describes the proposed system
+architecture and methodology.
+REFERENCES
+
+[1] J. Li et al., "HaluEval: A Large-Scale Hallucination
+Evaluation Benchmark for Large Language Models,"
+EMNLP, 2023.
+DOI: 10.18653/v1/2023.emnlp-main.397
+
+[2] P. Manakul, A. Liusie, and M. Gales,
+"SelfCheckGPT: Zero-Resource Black-Box Hallucination
+Detection for Generative Large Language Models,"
+EMNLP, 2023.
+DOI: 10.18653/v1/2023.emnlp-main.557
+
+[3] S. Min et al., "FActScore: Fine-Grained Atomic
+Evaluation of Factual Precision in Long Form Text
+Generation," EMNLP, 2023.
+DOI: 10.18653/v1/2023.emnlp-main.741
+
+[4] S. Es et al., "RAGAs: Automated Evaluation of
+Retrieval Augmented Generation," EACL, 2024.
+DOI: 10.18653/v1/2024.eacl-demo.16
+
+[5] J. Saad-Falcon et al., "ARES: An Automated
+Evaluation Framework for Retrieval-Augmented
+Generation Systems," NAACL, 2024.
+DOI: 10.18653/v1/2024.naacl-long.20
+
+[6] C. Niu et al., "RAGTruth: A Hallucination Corpus
+for Developing Trustworthy Retrieval-Augmented
+Language Models," ACL, 2024.
+DOI: 10.18653/v1/2024.acl-long.585
+
+[7] Z. Sun et al., "ReDeEP: Detecting Hallucination
+in Retrieval-Augmented Generation via Mechanistic
+Interpretability," ICLR, 2025.
+
+[8] S. Abdi et al., "HalluRAG-RUG at SemEval-2025
+Task 3: Using Retrieval-Augmented Generation for
+Hallucination Detection in Model Outputs,"
+SemEval, 2025.
+
+[9] M. Yeh, Y. Li, and T. Mallick,
+"LUMINA: Detecting Hallucinations in RAG Systems
+with Context-Knowledge Signals," arXiv, 2025.
+
+[10] J. Hu et al., "Detecting Hallucinations in
+Retrieval-Augmented Generation via Semantic-level
+Internal Reasoning Graph," arXiv, 2026.

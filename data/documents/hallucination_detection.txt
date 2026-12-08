@@ -1,0 +1,26 @@
+
+AI Hallucination Detection
+
+Artificial intelligence hallucination occurs when a language model generates information that is incorrect, unsupported, or inconsistent with available evidence.
+
+Hallucinations are a major challenge in large language models and generative artificial intelligence systems.
+
+Hallucination detection methods analyse generated responses to identify potentially unsupported or incorrect information.
+
+Machine learning algorithms can classify text into different categories based on learned patterns.
+
+Deep learning models can learn complex representations from textual data.
+
+DistilBERT is a lightweight transformer-based language model derived from BERT. It produces contextual representations of input text.
+
+A Convolutional Neural Network (CNN) can extract patterns from input representations. A one-dimensional CNN applies convolution operations over sequential features.
+
+A DistilBERT and 1D-CNN architecture can be used to analyse contextual text representations and classify potential hallucinations.
+
+HaluEval is a benchmark dataset designed for evaluating hallucinations in generated text. It contains knowledge, questions, answers, and hallucination labels.
+
+Explainable Artificial Intelligence helps researchers understand model predictions. SHAP (SHapley Additive exPlanations) estimates the contribution of individual features to a model prediction.
+
+Hallucination detection systems should be evaluated using accuracy, precision, recall, F1-score, and confusion matrices.
+
+A hallucination detector provides an estimated prediction and does not guarantee factual verification.

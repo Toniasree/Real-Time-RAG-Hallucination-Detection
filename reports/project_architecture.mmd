@@ -1,0 +1,61 @@
+
+flowchart TB
+
+    subgraph A["1. Knowledge Base Preparation"]
+        A1["PDF / TXT Documents"]
+        A2["Document Extraction"]
+        A3["Sentence-Based Chunking"]
+        A4["MiniLM Embeddings"]
+        A5["FAISS Vector Index"]
+        A6["Chunk Metadata"]
+        A1 --> A2 --> A3 --> A4 --> A5
+        A3 --> A6
+    end
+
+    subgraph B["2. Offline Classifier Training"]
+        B1["HaluEval Dataset"]
+        B2["Data Preprocessing"]
+        B3["Frozen DistilBERT Embeddings"]
+        B4["1D-CNN Training"]
+        B5["Trained CNN Model"]
+        B1 --> B2 --> B3 --> B4 --> B5
+    end
+
+    subgraph C["3. Real-Time RAG Pipeline"]
+        C1["User Question"]
+        C2["MiniLM Query Embedding"]
+        C3["FAISS Similarity Search"]
+        C4["Top-Ranked Context"]
+        C5["FLAN-T5 Answer Generation"]
+        C6["Generated Answer"]
+        C7["DistilBERT Contextual Embeddings"]
+        C8["Trained 1D-CNN"]
+        C9["Hallucination Risk Prediction"]
+
+        C1 --> C2 --> C3 --> C4 --> C5 --> C6
+        C4 --> C7
+        C1 --> C7
+        C6 --> C7
+        C7 --> C8 --> C9
+    end
+
+    A5 --> C3
+    A6 --> C3
+    B5 --> C8
+
+    subgraph D["4. Explainable AI Baseline"]
+        D1["Numerical Feature Engineering"]
+        D2["Random Forest"]
+        D3["SHAP Explanation"]
+        D1 --> D2 --> D3
+    end
+
+    subgraph E["5. Streamlit Dashboard"]
+        E1["Retrieved Documents"]
+        E2["Generated Answer"]
+        E3["Classification Result"]
+    end
+
+    C3 --> E1
+    C6 --> E2
+    C9 --> E3

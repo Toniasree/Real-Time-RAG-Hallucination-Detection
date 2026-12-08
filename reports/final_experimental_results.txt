@@ -1,0 +1,233 @@
+﻿
+FINAL EXPERIMENTAL RESULTS
+Project: Real-Time Hallucination Detection in RAG Systems
+==========================================================
+
+1. FULL TEST DATASET EVALUATION
+
+Dataset size: 2000 samples
+
+Original Logistic Regression:
+Accuracy: 97.10%
+Precision: 97.58%
+Recall: 96.61%
+F1-score: 97.09%
+
+Original Random Forest:
+Accuracy: 97.20%
+Precision: 97.97%
+Recall: 96.41%
+F1-score: 97.18%
+
+Numerical 1D-CNN:
+Accuracy: 97.20%
+Precision: 97.78%
+Recall: 96.61%
+F1-score: 97.19%
+
+Balanced Logistic Regression:
+Accuracy: 84.30%
+Precision: 80.07%
+Recall: 91.42%
+F1-score: 85.37%
+
+Balanced Random Forest:
+Accuracy: 90.10%
+Precision: 84.96%
+Recall: 97.50%
+F1-score: 90.80%
+
+DistilBERT + 1D-CNN:
+Accuracy: 85.30%
+Precision: 80.41%
+Recall: 93.41%
+F1-score: 86.43%
+
+2. EXACT ANSWER-LENGTH MATCHED EVALUATION
+
+Matched test samples: 206
+
+Original Logistic Regression:
+Accuracy: 82.04%
+F1-score: 80.21%
+
+Original Random Forest:
+Accuracy: 78.64%
+F1-score: 76.09%
+
+Original Numerical 1D-CNN:
+Accuracy: 81.55%
+F1-score: 79.57%
+
+Balanced Logistic Regression:
+Accuracy: 90.78%
+F1-score: 90.82%
+
+Balanced Random Forest:
+Accuracy: 92.23%
+F1-score: 92.31%
+
+DistilBERT + 1D-CNN:
+Accuracy: 72.33%
+F1-score: 74.21%
+
+3. FEATURE ABLATION
+
+All 10 features:
+Accuracy: 97.20%
+F1-score: 97.18%
+
+Top 3 features:
+Accuracy: 97.25%
+F1-score: 97.22%
+
+Remaining 7 features:
+Accuracy: 89.45%
+F1-score: 89.24%
+
+4. RAG RETRIEVAL EXPERIMENT
+
+Documents: 3
+Sentence-based chunks: 22
+Embedding model: all-MiniLM-L6-v2
+Embedding dimension: 384
+Vector index: FAISS
+
+SHAP query retrieval:
+500-word chunking: 0.3974
+100-word chunking: 0.4530
+Sentence-based chunking: 0.8402
+
+Note: These scores represent retrieval similarity for the
+tested SHAP query, not a comprehensive retrieval benchmark.
+
+5. REAL-TIME SYSTEM TESTING
+
+RAG definition: Relevant answer generated.
+SHAP definition: Relevant answer generated.
+DistilBERT definition: Relevant answer generated.
+Unsupported Mars question: Generation skipped.
+
+6. VALIDATION-BASED THRESHOLD ANALYSIS
+
+Validation dataset: 1200 samples
+Class 0: 599
+Class 1: 601
+
+Default threshold: 0.50
+Accuracy: 84.08%
+Precision: 78.24%
+Recall: 94.51%
+F1-score: 85.61%
+
+Best observed validation threshold: 0.51
+Accuracy: 84.33%
+Precision: 78.64%
+Recall: 94.34%
+F1-score: 85.78%
+
+The threshold of 0.51 achieved the highest observed validation
+F1-score in the tested threshold range.
+
+7. INDEPENDENT TEST THRESHOLD COMPARISON
+
+Test dataset: 2000 samples
+Class 0: 998
+Class 1: 1002
+
+Threshold 0.50:
+Accuracy: 85.30%
+Precision: 80.41%
+Recall: 93.41%
+F1-score: 86.43%
+True Negatives: 770
+False Positives: 228
+False Negatives: 66
+True Positives: 936
+
+Threshold 0.51:
+Accuracy: 85.35%
+Precision: 80.69%
+Recall: 93.01%
+F1-score: 86.42%
+True Negatives: 775
+False Positives: 223
+False Negatives: 70
+True Positives: 932
+
+FINAL THRESHOLD DECISION:
+
+Although threshold 0.51 achieved a slightly higher validation
+F1-score, it did not improve F1-score on the independent test
+dataset.
+
+The default threshold of 0.50 was therefore retained for the
+final system.
+
+8. RESEARCH OBSERVATIONS
+
+- Strong answer-length association was observed in the original
+  HaluEval dataset.
+- Length-matched evaluation showed a reduction in original
+  classifier performance.
+- Length-balanced training improved results on the matched subset.
+- Sentence-based chunking improved retrieval similarity for the
+  tested SHAP query.
+- DistilBERT-CNN showed lower performance on the matched subset.
+- Short answers accounted for a large proportion of CNN false
+  positives.
+- Validation-based threshold tuning produced only a marginal
+  improvement.
+- Independent test evaluation supported retaining the default
+  threshold of 0.50.
+- Real-time CNN predictions require additional validation.
+
+9. LIMITATIONS
+
+- The matched evaluation contains only 206 samples.
+- Other dataset shortcuts may remain.
+- The retrieval experiment uses a small demonstration corpus.
+- DistilBERT-CNN SHAP explanations were generated for two selected held-out test examples; this is not a full test-set analysis.
+- Random Forest SHAP explains the numerical-feature baseline; DistilBERT-CNN SHAP explains embedding-level contributions for two selected examples.
+- Retrieval similarity threshold requires calibration.
+- The validation threshold improvement was marginal.
+- The system requires testing on larger and more diverse
+  real-world RAG datasets.
+
+
+
+10. DISTILBERT-CNN EXPLAINABLE AI USING SHAP
+
+- SHAP GradientExplainer was integrated for the trained
+  DistilBERT + 1D-CNN classifier.
+- The explained output was hallucination probability (class 1).
+- Training embeddings were used as the background dataset.
+- Background samples: 4.
+- SHAP samples: 20.
+- Two selected held-out test examples were explained.
+
+Test Example 0:
+- Actual label: 0 (Non-Hallucinated)
+- Predicted label: 0 (Non-Hallucinated)
+- Non-Hallucination probability: 98.9957%
+- Hallucination probability: 1.0043%
+
+Test Example 1:
+- Actual label: 1 (Hallucinated)
+- Predicted label: 1 (Hallucinated)
+- Non-Hallucination probability: 0.9932%
+- Hallucination probability: 99.0068%
+
+SHAP Interpretation:
+- SHAP values have shape 128 x 768 for each explained example.
+- Absolute SHAP contributions were aggregated across the
+  768 embedding dimensions to calculate token-position importance.
+- Bar charts were generated for both selected examples.
+- These explanations represent embedding-level contributions,
+  not direct word-level explanations.
+- Only two selected test examples were explained; this is not
+  a complete SHAP analysis of the entire test dataset.
+
+==========================================================
+END OF EXPERIMENTAL RESULTS
+

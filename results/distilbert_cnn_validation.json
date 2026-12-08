@@ -1,0 +1,6 @@
+{
+    "Model": "DistilBERT + 1D-CNN",
+    "Validation Accuracy": 84.5,
+    "Validation F1": 85.89,
+    "Best Validation F1": 85.89
+}

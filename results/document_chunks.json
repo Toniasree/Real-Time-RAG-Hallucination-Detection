@@ -1,0 +1,112 @@
+[
+    {
+        "chunk_id": 0,
+        "source": "hallucination_detection.txt",
+        "text": "AI Hallucination Detection Artificial intelligence hallucination occurs when a language model generates information that is incorrect, unsupported, or inconsistent with available evidence. Hallucinations are a major challenge in large language models and generative artificial intelligence systems."
+    },
+    {
+        "chunk_id": 1,
+        "source": "hallucination_detection.txt",
+        "text": "Hallucinations are a major challenge in large language models and generative artificial intelligence systems. Hallucination detection methods analyse generated responses to identify potentially unsupported or incorrect information. Machine learning algorithms can classify text into different categories based on learned patterns."
+    },
+    {
+        "chunk_id": 2,
+        "source": "hallucination_detection.txt",
+        "text": "Machine learning algorithms can classify text into different categories based on learned patterns. Deep learning models can learn complex representations from textual data. DistilBERT is a lightweight transformer-based language model derived from BERT."
+    },
+    {
+        "chunk_id": 3,
+        "source": "hallucination_detection.txt",
+        "text": "DistilBERT is a lightweight transformer-based language model derived from BERT. It produces contextual representations of input text. A Convolutional Neural Network (CNN) can extract patterns from input representations."
+    },
+    {
+        "chunk_id": 4,
+        "source": "hallucination_detection.txt",
+        "text": "A Convolutional Neural Network (CNN) can extract patterns from input representations. A one-dimensional CNN applies convolution operations over sequential features. A DistilBERT and 1D-CNN architecture can be used to analyse contextual text representations and classify potential hallucinations."
+    },
+    {
+        "chunk_id": 5,
+        "source": "hallucination_detection.txt",
+        "text": "A DistilBERT and 1D-CNN architecture can be used to analyse contextual text representations and classify potential hallucinations. HaluEval is a benchmark dataset designed for evaluating hallucinations in generated text. It contains knowledge, questions, answers, and hallucination labels."
+    },
+    {
+        "chunk_id": 6,
+        "source": "hallucination_detection.txt",
+        "text": "It contains knowledge, questions, answers, and hallucination labels. Explainable Artificial Intelligence helps researchers understand model predictions. SHAP (SHapley Additive exPlanations) estimates the contribution of individual features to a model prediction."
+    },
+    {
+        "chunk_id": 7,
+        "source": "hallucination_detection.txt",
+        "text": "SHAP (SHapley Additive exPlanations) estimates the contribution of individual features to a model prediction. Hallucination detection systems should be evaluated using accuracy, precision, recall, F1-score, and confusion matrices. A hallucination detector provides an estimated prediction and does not guarantee factual verification."
+    },
+    {
+        "chunk_id": 8,
+        "source": "rag_technology.txt",
+        "text": "Retrieval-Augmented Generation (RAG) Technology Retrieval-Augmented Generation is an artificial intelligence architecture that combines information retrieval with large language model generation. The RAG pipeline generally consists of document ingestion, text preprocessing, chunking, embedding generation, vector database indexing, retrieval, and answer generation."
+    },
+    {
+        "chunk_id": 9,
+        "source": "rag_technology.txt",
+        "text": "The RAG pipeline generally consists of document ingestion, text preprocessing, chunking, embedding generation, vector database indexing, retrieval, and answer generation. Document ingestion collects information from sources such as PDF files and text files. Text chunking divides large documents into smaller passages."
+    },
+    {
+        "chunk_id": 10,
+        "source": "rag_technology.txt",
+        "text": "Text chunking divides large documents into smaller passages. Chunking helps the retrieval system identify relevant information efficiently. Embedding models convert text into numerical vectors that represent semantic meaning."
+    },
+    {
+        "chunk_id": 11,
+        "source": "rag_technology.txt",
+        "text": "Embedding models convert text into numerical vectors that represent semantic meaning. FAISS (Facebook AI Similarity Search) is a library used for efficient similarity search over dense vectors. During retrieval, the user query is converted into an embedding."
+    },
+    {
+        "chunk_id": 12,
+        "source": "rag_technology.txt",
+        "text": "During retrieval, the user query is converted into an embedding. The vector database searches for semantically similar document chunks. The retrieved information is added to the prompt provided to the language model."
+    },
+    {
+        "chunk_id": 13,
+        "source": "rag_technology.txt",
+        "text": "The retrieved information is added to the prompt provided to the language model. The language model generates an answer using the retrieved context. RAG can help reduce unsupported responses by grounding generated answers in external knowledge sources."
+    },
+    {
+        "chunk_id": 14,
+        "source": "rag_technology.txt",
+        "text": "RAG can help reduce unsupported responses by grounding generated answers in external knowledge sources. However, it does not guarantee that every generated answer is factually correct. Common applications of RAG include question-answering systems, enterprise search, document assistants, and knowledge management applications."
+    },
+    {
+        "chunk_id": 15,
+        "source": "sample_knowledge.txt",
+        "text": "ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING Artificial Intelligence (AI) is a branch of computer science that focuses on creating systems capable of performing tasks that normally require human intelligence. Machine Learning (ML) is a subset of Artificial Intelligence."
+    },
+    {
+        "chunk_id": 16,
+        "source": "sample_knowledge.txt",
+        "text": "Machine Learning (ML) is a subset of Artificial Intelligence. It enables computers to learn patterns from data and make predictions without being explicitly programmed for every task. Deep Learning is a subset of Machine Learning that uses artificial neural networks with multiple layers to learn complex patterns."
+    },
+    {
+        "chunk_id": 17,
+        "source": "sample_knowledge.txt",
+        "text": "Deep Learning is a subset of Machine Learning that uses artificial neural networks with multiple layers to learn complex patterns. Natural Language Processing (NLP) enables computers to understand, interpret, and generate human language. Retrieval-Augmented Generation (RAG) combines information retrieval with language generation."
+    },
+    {
+        "chunk_id": 18,
+        "source": "sample_knowledge.txt",
+        "text": "Retrieval-Augmented Generation (RAG) combines information retrieval with language generation. It retrieves relevant information from external documents and provides that information as context to a language model. DistilBERT is a smaller and faster version of BERT."
+    },
+    {
+        "chunk_id": 19,
+        "source": "sample_knowledge.txt",
+        "text": "DistilBERT is a smaller and faster version of BERT. It is designed to retain much of BERT's language understanding capability while using fewer computational resources. A Convolutional Neural Network (CNN) is a deep learning architecture commonly used for extracting patterns from data."
+    },
+    {
+        "chunk_id": 20,
+        "source": "sample_knowledge.txt",
+        "text": "A Convolutional Neural Network (CNN) is a deep learning architecture commonly used for extracting patterns from data. A one-dimensional CNN can process sequential feature representations. Hallucination in AI refers to generated information that is incorrect, unsupported, or not grounded in the provided context."
+    },
+    {
+        "chunk_id": 21,
+        "source": "sample_knowledge.txt",
+        "text": "Hallucination in AI refers to generated information that is incorrect, unsupported, or not grounded in the provided context. FAISS is a library used for efficient similarity search and clustering of dense vectors. Streamlit is a Python framework used to build interactive web applications for machine learning and data science projects."
+    }
+]

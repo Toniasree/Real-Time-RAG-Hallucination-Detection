@@ -1,0 +1,22 @@
+
+ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING
+
+Artificial Intelligence (AI) is a branch of computer science that focuses on creating systems capable of performing tasks that normally require human intelligence.
+
+Machine Learning (ML) is a subset of Artificial Intelligence. It enables computers to learn patterns from data and make predictions without being explicitly programmed for every task.
+
+Deep Learning is a subset of Machine Learning that uses artificial neural networks with multiple layers to learn complex patterns.
+
+Natural Language Processing (NLP) enables computers to understand, interpret, and generate human language.
+
+Retrieval-Augmented Generation (RAG) combines information retrieval with language generation. It retrieves relevant information from external documents and provides that information as context to a language model.
+
+DistilBERT is a smaller and faster version of BERT. It is designed to retain much of BERT's language understanding capability while using fewer computational resources.
+
+A Convolutional Neural Network (CNN) is a deep learning architecture commonly used for extracting patterns from data. A one-dimensional CNN can process sequential feature representations.
+
+Hallucination in AI refers to generated information that is incorrect, unsupported, or not grounded in the provided context.
+
+FAISS is a library used for efficient similarity search and clustering of dense vectors.
+
+Streamlit is a Python framework used to build interactive web applications for machine learning and data science projects.

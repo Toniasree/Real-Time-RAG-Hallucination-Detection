@@ -1,0 +1,231 @@
+﻿
+PROJECT: REAL-TIME HALLUCINATION DETECTION IN RAG SYSTEMS
+USING 1D-CNN CLASSIFIERS AND EXPLAINABLE AI
+==========================================================
+
+1. KNOWLEDGE BASE
+
+Total documents: 3
+
+1. sample_knowledge.txt
+2. rag_technology.txt
+3. hallucination_detection.txt
+
+2. DOCUMENT PROCESSING
+
+Document ingestion: Successful
+Text chunking: Sentence-based
+Sentences per chunk: 3
+Sentence overlap: 1
+Total chunks: 22
+
+3. EMBEDDING AND RETRIEVAL
+
+Embedding model: all-MiniLM-L6-v2
+Embedding dimension: 384
+Vector database: FAISS
+Total indexed vectors: 22
+
+4. CHUNKING EXPERIMENT
+
+Initial word-based chunking: 3 chunks
+100-word chunking: 8 chunks
+Sentence-based chunking: 22 chunks
+
+SHAP retrieval comparison:
+
+500-word method:
+Top result: sample_knowledge.txt
+Similarity: 0.3974
+
+100-word method:
+Top result: sample_knowledge.txt
+Similarity: 0.4530
+
+Sentence-based method:
+Top result: hallucination_detection.txt
+Similarity: 0.8402
+
+Note: These results represent one tested query and a small
+demonstration knowledge base.
+
+5. GENERATION
+
+Language model: FLAN-T5-small
+
+Observed tests:
+- RAG definition generated successfully.
+- SHAP definition generated successfully.
+- DistilBERT definition generated successfully.
+
+6. HALLUCINATION CLASSIFICATION
+
+Contextual model: DistilBERT
+Classifier: 1D-CNN
+Maximum sequence length: 128
+Training dataset: HaluEval
+Training samples: 8000
+Validation samples: 1200
+Independent test samples: 2000
+
+DistilBERT question test:
+Class 0: 76.61%
+Class 1: 23.39%
+Prediction: No hallucination detected.
+
+SHAP question test:
+Class 0: 0.68%
+Class 1: 99.32%
+Prediction: Potential hallucination detected.
+
+Observation:
+The SHAP example demonstrates a possible false positive.
+Classifier probabilities represent model confidence, not
+independent proof that an answer is hallucinated.
+
+7. CLASSIFIER TEST PERFORMANCE
+
+Final test results at threshold 0.50:
+
+Accuracy: 85.30%
+Precision: 80.41%
+Recall: 93.41%
+F1-score: 86.43%
+
+Confusion matrix:
+
+True Negatives: 770
+False Positives: 228
+False Negatives: 66
+True Positives: 936
+
+8. CLASSIFIER ERROR ANALYSIS
+
+Total test samples: 2000
+Correct predictions: 1706
+Incorrect predictions: 294
+
+False positives: 228
+False negatives: 66
+
+Short answer analysis (0-3 words):
+
+Total samples: 912
+False positives: 189
+False negatives: 14
+
+Approximately 82.9% of all false positives occurred in the
+0-3-word answer group.
+
+Observation:
+The classifier showed difficulty distinguishing certain
+supported short answers from hallucinated answers.
+This suggests answer-length-related limitations in the
+classification behaviour.
+
+9. VALIDATION-BASED THRESHOLD ANALYSIS
+
+Validation samples: 1200
+
+Threshold 0.50:
+Accuracy: 84.08%
+Precision: 78.24%
+Recall: 94.51%
+F1-score: 85.61%
+
+Threshold 0.51:
+Accuracy: 84.33%
+Precision: 78.64%
+Recall: 94.34%
+F1-score: 85.78%
+
+Best observed validation threshold: 0.51
+
+10. INDEPENDENT TEST THRESHOLD COMPARISON
+
+Threshold 0.50:
+Accuracy: 85.30%
+Precision: 80.41%
+Recall: 93.41%
+F1-score: 86.43%
+
+Threshold 0.51:
+Accuracy: 85.35%
+Precision: 80.69%
+Recall: 93.01%
+F1-score: 86.42%
+
+Final threshold decision: 0.50
+
+Reason:
+Threshold 0.51 showed no meaningful improvement in
+independent test F1-score. The default threshold of 0.50
+was retained for the final application.
+
+11. UNSUPPORTED QUESTION TEST
+
+Question: What is the capital of Mars?
+
+Retrieval similarity: 0.1033
+Provisional threshold: 0.20
+Answer generation: Skipped
+
+Output:
+Information not found in the provided documents.
+
+12. STREAMLIT APPLICATION
+
+Application: Successfully launched
+Document retrieval: Working
+Answer generation: Working
+DistilBERT + CNN classification: Working
+Low-relevance fallback: Working
+
+13. LIMITATIONS
+
+- Retrieval threshold is provisional and requires calibration.
+- CNN predictions require further validation on real RAG examples.
+- Short answers contribute substantially to false positives.
+- Random Forest SHAP explains the numerical-feature baseline.
+- DistilBERT-CNN SHAP was tested on two selected held-out examples.
+- Generated answers must be checked against retrieved evidence.
+- The current knowledge base contains three demonstration documents.
+- The matched evaluation contains only 206 samples.
+- Larger and more diverse RAG datasets are required for
+  stronger generalization evaluation.
+
+
+
+14. DISTILBERT-CNN SHAP EXPLAINABILITY TEST
+
+Explainer: SHAP GradientExplainer
+Explained output: Hallucination probability (class 1)
+Background dataset: Training embeddings
+Background samples: 4
+SHAP samples: 20
+
+Test Example 0:
+Actual label: 0 (Non-Hallucinated)
+Predicted label: 0 (Non-Hallucinated)
+Hallucination probability: 1.0043%
+
+Test Example 1:
+Actual label: 1 (Hallucinated)
+Predicted label: 1 (Hallucinated)
+Hallucination probability: 99.0068%
+
+Visualization:
+- SHAP position-importance plots generated for both examples.
+- SHAP values shape: 128 x 768 per example.
+- Absolute contributions aggregated across embedding dimensions.
+
+Interpretation and limitations:
+- Explanations represent embedding-level contributions,
+  not direct word-level explanations.
+- Only two selected held-out test examples were explained.
+- This does not represent a full test-set SHAP evaluation.
+- SHAP visualizations are integrated into the Streamlit dashboard.
+
+==========================================================
+END OF TESTING SUMMARY
+

@@ -1,0 +1,35 @@
+{
+    "Model": "DistilBERT + 1D-CNN",
+    "Explainer": "SHAP GradientExplainer",
+    "Explained Output": "Hallucination probability (class 1)",
+    "Background Dataset": "Training embeddings",
+    "Background Samples": 4,
+    "SHAP Samples": 20,
+    "Explained Test Examples": [
+        {
+            "Test Index": 0,
+            "Actual Label": 0,
+            "Predicted Label": 0,
+            "Non-Hallucination Probability": 0.9899566769599915,
+            "Hallucination Probability": 0.010043319314718246,
+            "SHAP Values Shape": [
+                128,
+                768
+            ],
+            "Visualization": "shap_position_test_0.png"
+        },
+        {
+            "Test Index": 1,
+            "Actual Label": 1,
+            "Predicted Label": 1,
+            "Non-Hallucination Probability": 0.009932160377502441,
+            "Hallucination Probability": 0.9900678396224976,
+            "SHAP Values Shape": [
+                128,
+                768
+            ],
+            "Visualization": "shap_position_test_1.png"
+        }
+    ],
+    "Interpretation": "SHAP values explain embedding-level contributions. Token-position importance is aggregated across 768 embedding dimensions. These are not direct word-level explanations."
+}

@@ -1,0 +1,21 @@
+﻿.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
+*.log
+
+# Large DistilBERT embeddings
+features/distilbert_train_embeddings.npy
+features/distilbert_test_embeddings.npy
+
+# Generated attention masks
+features/distilbert_train_attention_masks.npy
+features/distilbert_test_attention_masks.npy
+
+# Local application backups
+app/app_backup*.py
